@@ -1,68 +1,146 @@
-# Book Cheatsheet · 书籍知识压缩技能
+# Book Cheatsheet
 
-把一本书编译成可检索、可打印、可追溯的高密度知识速查表。
+> AI-powered, source-grounded knowledge compression for books.
 
-不是十条金句，也不是替代阅读的摘要。适合读前建立地图、读中定位上下文、读后快速唤起知识。
+将书籍转化为高信息密度、可检索、可追溯、可打印的知识速查表。
 
-## 快速开始
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB.svg)](https://www.python.org/)
+[![Tests](https://github.com/wangff-0316/book-cheatsheet/actions/workflows/test.yml/badge.svg)](https://github.com/wangff-0316/book-cheatsheet/actions/workflows/test.yml)
 
-1. 下载或克隆仓库，确保目录名是 `book-cheatsheet`。
-2. 在支持 Agent Skills 的客户端中按该客户端的说明安装整个目录；或者将目录放到 AI 编程工具可读取的工作区，请它先阅读 `SKILL.md`。具体安装目录随客户端而异。
-3. 提供有权使用的电子书或原文，向 AI 发送：
+## Overview
 
-   > 使用 book-cheatsheet skill，将这本书制作成中文高密度 Cheatsheet。逐章读取原文，保留关键命题、机制、案例、条件与反例，标注出处，默认 A3 横向六栏。输出 JSON、HTML 和 Markdown；如有 PDF 工具，请打印 PDF 并检查。
+Book Cheatsheet 是一套面向 AI Agent 的书籍知识压缩技能，采用 Agent Skills 目录结构，将知识提取、信息压缩、来源追踪与多栏排版整合为标准化工作流程。
 
-没有电子书时，可以制作范围明确的概览，但不能宣称全书覆盖。Skill 本身不包含模型，也不自动调用 API；需要宿主 AI 进行知识提取。
+适用于阅读前建立全局框架、阅读中定位概念与上下文，以及阅读后快速检索和回顾知识。它是原著的辅助阅读工具，而非原著的替代品。
 
-## 试用排版（不需要 AI 或 API Key）
+## Features
 
-需要 Python 3.9+（标准库）。在仓库根目录执行：
+- **逐章知识提取** — 保留核心命题、定义、机制、论证、案例、公式、适用条件及反例。
+- **分级信息压缩** — 通过 P1 / P2 / P3 区分核心知识、支撑知识和补充细节。
+- **来源与覆盖追踪** — 记录版本、章节、原文定位及未读范围，区分作者观点与 AI 推论。
+- **高密度排版** — 默认 A3 横向六栏，支持 A4 横向及 2–6 栏布局。
+- **多格式输出** — 结构化 JSON、独立 HTML、Markdown，以及通过浏览器打印的 PDF。
+- **本地渲染** — 渲染和结构校验仅使用 Python 标准库，无需额外 API Key 或在线资源。
+
+## Workflow
+
+```text
+Source → Extract → Compress → Validate → Render → Review
+```
+
+| Stage | Description |
+| --- | --- |
+| Source | 读取原文，登记版本、章节目录与可访问范围 |
+| Extract | 逐章提取知识单元及来源定位 |
+| Compress | 合并重复表达，保留知识之间的逻辑关系 |
+| Validate | 检查数据结构、来源引用和章节覆盖 |
+| Render | 生成可搜索、可打印的 HTML 与 Markdown |
+| Review | 对照原文复核内容，检查打印效果 |
+
+## Quick Start
+
+### 1. 使用 AI Agent
+
+在支持 Agent Skills 的客户端中，按照客户端的说明安装整个项目目录；也可让具备仓库读取能力的 AI 助手直接读取本仓库。
+
+```bash
+git clone https://github.com/wangff-0316/book-cheatsheet.git
+```
+
+提供电子书或原文，并发送以下指令：
+
+```text
+使用 Book Cheatsheet Skill，读取 SKILL.md 及相关规范，
+将提供的书籍制作成中文高密度知识速查表。
+逐章提取知识、保留论证与适用条件、标注原文出处。
+默认采用 A3 横向六栏排版，输出 JSON、HTML、Markdown，
+并在具备 PDF 生成能力时导出和检查 PDF。
+```
+
+本项目不内置大模型，也不会自动读取或联网下载书籍。知识提取由宿主 AI 完成。
+
+### 2. 本地预览排版
+
+环境要求：Python 3.9 或以上，无需安装第三方 Python 包。
+
+在仓库根目录运行：
 
 ```bash
 python scripts/validate.py examples/demo.json
 python scripts/render.py examples/demo.json --out output --paper A3 --columns 6
 ```
 
-打开 `output/cheatsheet.html`，使用 Ctrl+F 搜索，或点击打印 / PDF。A4 横向可用 `--paper A4`（默认四栏）。建议开启背景图形、关闭浏览器页眉页脚并检查打印预览。
+打开 `output/cheatsheet.html` 即可浏览、搜索和打印。
 
-示例是原创微型教材，不是整本真实书籍的提炼；用来测试六栏排版和数据校验。
+A4 横向四栏示例：
 
-## 结构
+```bash
+python scripts/render.py examples/demo.json --out output --paper A4 --columns 4
+```
+
+随仓库提供的示例为原创微型教材，仅用于验证结构和排版。
+
+## Output
+
+| Format | Description |
+| --- | --- |
+| `book.json` | AI 提取的结构化知识数据，保留来源及覆盖记录 |
+| `cheatsheet.html` | 独立网页，支持全文搜索及响应式布局 |
+| `cheatsheet.md` | 纯文本知识文档，便于归档和二次编辑 |
+| PDF | 通过浏览器打印或宿主 PDF 工具生成 |
+
+打印建议：选择与生成参数一致的纸张、横向布局、开启背景图形、关闭浏览器页眉页脚，并检查实际分页。页数随内容变化，不强制将整本书压缩到固定页数。
+
+## Project Structure
 
 ```text
 book-cheatsheet/
-├── SKILL.md                  # AI 执行入口
+├── SKILL.md
 ├── README.md
 ├── LICENSE
-├── references/               # 提取、压缩、数据协议、版式、质量门槛
-├── assets/                   # JSON Schema + 离线 CSS
-├── scripts/                  # JSON 校验、HTML/Markdown 渲染
-├── examples/                 # 原创示例
-└── tests/                    # 自动测试
+├── references/
+│   ├── extraction.md
+│   ├── compression.md
+│   ├── data-format.md
+│   ├── layout.md
+│   └── quality.md
+├── assets/
+│   ├── schema.json
+│   └── style.css
+├── scripts/
+│   ├── validate.py
+│   └── render.py
+├── examples/
+│   ├── demo-source.md
+│   └── demo.json
+├── tests/
+│   └── test_skill.py
+└── .github/
+    └── workflows/
+        └── test.yml
 ```
 
-## 设计原则
+## Source Coverage
 
-- 源文档优先；完整原文、部分原文、书名概览明确区分。
-- 先逐章提取，再压缩排版；不强制两页、不把作者观点伪装成事实。
-- 结构校验和语义复核分离；软件不保证 AI 理解正确。
-- 输出保留来源、章节覆盖清单和知识 ID；无网络字体或 CDN。
-- 尊重作品权利，不默认公开用户原书、划线或生成内容。
+| Mode | Input |
+| --- | --- |
+| `full` | 已实际读取并登记完整原著范围 |
+| `partial` | 原文节选、部分章节或读书划线 |
+| `overview` | 书名、介绍或外部概览，无法核实完整原文 |
 
-## 测试
+覆盖状态必须如实记录。结构校验不等同于语义正确性验证，生成结果仍需结合原文复核。
+
+## Development
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-测试覆盖结构、无效引用、覆盖声明、HTML 转义和渲染。不是对模型提取质量的评估。
+测试覆盖数据结构、引用关系、章节覆盖、重复 ID、HTML 转义及完整内容渲染。GitHub Actions 配置了 Python 3.9 和 3.12 的自动测试。
 
-## 参考与致谢
-
-设计灵感来自星雨月虹的知乎回答：[什么样的读书方法才能快速榨干一本书的所有知识，避免低效阅读呢？](https://www.zhihu.com/question/377547324/answer/2041006853094642953)。其纸质多栏知识表与认知卸负理念是启发来源；本项目的工作流、数据协议和代码独立编写，并非该作者公开的提示词或工具。
-
-兼容格式参考 [Agent Skills 规范](https://agentskills.io/specification)。
+当前版本为早期版本（v0.1.0），欢迎通过 Issues 提交问题与功能建议。
 
 ## License
 
-MIT：仅覆盖本项目原创代码、规范和原创示例，不授予第三方书籍或其他材料的传播权。
+[MIT](LICENSE)。许可证适用于本项目的原创代码、规范及示例，不授予第三方书籍、图片或其他材料的传播权。用户应确保其输入和公开发布的内容具有相应使用权限。
