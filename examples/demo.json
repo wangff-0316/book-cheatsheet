@@ -1,0 +1,427 @@
+{
+  "title": "从问题到决策",
+  "author": "Book Cheatsheet 示例",
+  "edition": "原创微型教材 · v1",
+  "language": "zh-CN",
+  "scope": "full",
+  "scope_note": "仅覆盖随仓库附带的六章原创微型教材，不代表真实长篇书籍的测试。",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "原创微型教材",
+      "location": "examples/demo-source.md"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "C01",
+      "title": "明确问题",
+      "status": "covered",
+      "note": "四个源段均已映射。"
+    },
+    {
+      "id": "C02",
+      "title": "收集证据",
+      "status": "covered",
+      "note": "四个源段均已映射。"
+    },
+    {
+      "id": "C03",
+      "title": "构建解释",
+      "status": "covered",
+      "note": "四个源段均已映射。"
+    },
+    {
+      "id": "C04",
+      "title": "选择行动",
+      "status": "covered",
+      "note": "四个源段均已映射。"
+    },
+    {
+      "id": "C05",
+      "title": "执行与跟踪",
+      "status": "covered",
+      "note": "四个源段均已映射。"
+    },
+    {
+      "id": "C06",
+      "title": "复盘与迁移",
+      "status": "covered",
+      "note": "四个源段均已映射。"
+    }
+  ],
+  "modules": [
+    {
+      "title": "核心知识",
+      "chapter": "C01",
+      "items": [
+        {
+          "id": "K0101",
+          "kind": "definition",
+          "priority": 1,
+          "title": "定义目标",
+          "body": "目标应描述要改变的状态，而不是要执行的动作。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C01 段1"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0102",
+          "kind": "claim",
+          "priority": 1,
+          "title": "约束条件",
+          "body": "记录时间、预算、权限与风险边界；约束决定哪些方案真正可行。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C01 段2"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0103",
+          "kind": "claim",
+          "priority": 2,
+          "title": "衡量成功",
+          "body": "事先约定成功标准；不要在结果出现以后临时更换标准。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C01 段3"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0104",
+          "kind": "mechanism",
+          "priority": 2,
+          "title": "问题范围",
+          "body": "复杂任务可拆成可独立验证的小问题；若子问题存在依赖，需明确顺序。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C01 段4"
+            }
+          ],
+          "related": []
+        }
+      ]
+    },
+    {
+      "title": "核心知识",
+      "chapter": "C02",
+      "items": [
+        {
+          "id": "K0201",
+          "kind": "definition",
+          "priority": 1,
+          "title": "证据来源",
+          "body": "直接记录、可复查数据与亲历者陈述具有不同证据强度；记录其来源。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C02 段1"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0202",
+          "kind": "claim",
+          "priority": 1,
+          "title": "区分事实与假设",
+          "body": "事实是可查验的观察；假设是尚需验证的解释，不能相互替代。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C02 段2"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0203",
+          "kind": "example",
+          "priority": 2,
+          "title": "抽样偏差",
+          "body": "只调查满意的用户会高估整体满意度；同时关注未响应群体。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C02 段3"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0204",
+          "kind": "caveat",
+          "priority": 2,
+          "title": "缺失数据",
+          "body": "未观测并不等于零；缺失机制可能影响分析结论。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C02 段4"
+            }
+          ],
+          "related": []
+        }
+      ]
+    },
+    {
+      "title": "核心知识",
+      "chapter": "C03",
+      "items": [
+        {
+          "id": "K0301",
+          "kind": "claim",
+          "priority": 1,
+          "title": "比较备选",
+          "body": "面对同一现象，至少考虑一个替代解释，并识别可区分解释的证据。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C03 段1"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0302",
+          "kind": "caveat",
+          "priority": 1,
+          "title": "相关与因果",
+          "body": "两个指标同时变化不代表彼此具有因果关系；共同原因可能影响两者。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C03 段2"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0303",
+          "kind": "mechanism",
+          "priority": 2,
+          "title": "机制链条",
+          "body": "用可验证的中间步骤连接原因与结果；缺少中间证据时保留不确定性。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C03 段3"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0304",
+          "kind": "claim",
+          "priority": 2,
+          "title": "反例检验",
+          "body": "如果某解释只能说明支持案例而不能解释异常案例，应修订其适用范围。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C03 段4"
+            }
+          ],
+          "related": []
+        }
+      ]
+    },
+    {
+      "title": "核心知识",
+      "chapter": "C04",
+      "items": [
+        {
+          "id": "K0401",
+          "kind": "claim",
+          "priority": 1,
+          "title": "成本与收益",
+          "body": "比较方案时同时考虑实施成本、预期收益和潜在损失，不只看最佳情形。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C04 段1"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0402",
+          "kind": "claim",
+          "priority": 1,
+          "title": "可逆性",
+          "body": "低成本且可撤销的决策适合小步试验；不可逆决策需要更严格的预审。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C04 段2"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0403",
+          "kind": "mechanism",
+          "priority": 2,
+          "title": "最小实验",
+          "body": "先定义一个能验证关键假设的小实验；不要同时改变太多变量。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C04 段3"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0404",
+          "kind": "claim",
+          "priority": 2,
+          "title": "停止条件",
+          "body": "在实验开始前确定何时暂停、何时扩展，以及如何处理异常。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C04 段4"
+            }
+          ],
+          "related": []
+        }
+      ]
+    },
+    {
+      "title": "核心知识",
+      "chapter": "C05",
+      "items": [
+        {
+          "id": "K0501",
+          "kind": "claim",
+          "priority": 1,
+          "title": "责任与期限",
+          "body": "每项任务应明确负责人、交付物和完成条件，防止责任分散。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C05 段1"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0502",
+          "kind": "definition",
+          "priority": 1,
+          "title": "领先指标",
+          "body": "在最终结果出现之前，用与目标有明确关系的早期信号观察进展。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C05 段2"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0503",
+          "kind": "claim",
+          "priority": 2,
+          "title": "过程记录",
+          "body": "记录何时采取了什么行动及当时原因；避免复盘时依赖模糊记忆。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C05 段3"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0504",
+          "kind": "caveat",
+          "priority": 2,
+          "title": "指标异化",
+          "body": "若奖励只绑定单一数字，执行者可能优化数字而损害真实目标。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C05 段4"
+            }
+          ],
+          "related": []
+        }
+      ]
+    },
+    {
+      "title": "核心知识",
+      "chapter": "C06",
+      "items": [
+        {
+          "id": "K0601",
+          "kind": "claim",
+          "priority": 1,
+          "title": "结果对照",
+          "body": "比较预期与实际结果，分别识别计划假设、执行和环境变化的影响。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C06 段1"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0602",
+          "kind": "caveat",
+          "priority": 1,
+          "title": "幸存者偏差",
+          "body": "不能只研究成功的项目；失败项目可能揭示更重要的边界。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C06 段2"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0603",
+          "kind": "claim",
+          "priority": 2,
+          "title": "提炼规则",
+          "body": "将经验写成带条件的判断规则；情境改变时重新验证，而不是机械套用。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C06 段3"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0604",
+          "kind": "mechanism",
+          "priority": 2,
+          "title": "知识更新",
+          "body": "保留旧结论、修订原因和新证据，使知识可迭代而非不断堆积。",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C06 段4"
+            }
+          ],
+          "related": []
+        }
+      ]
+    }
+  ]
+}
