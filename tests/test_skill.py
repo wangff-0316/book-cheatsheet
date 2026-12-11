@@ -25,8 +25,9 @@ class TestSkill(unittest.TestCase):
             for k in m['items']:self.assertIn(k['id'],page);self.assertIn(k['id'],md)
         self.assertIn('@page{size:A4 landscape',page)
     def test_language(self):
-        self.d['language']='en-US'
-        page,md=render(self.d,'A4',4)
+        english=json.loads((ROOT/'examples/demo.en.json').read_text(encoding='utf-8'))
+        self.assertEqual(validate(english),[])
+        page,md=render(english,'A4',4)
         self.assertIn('Chapter coverage',page)
         self.assertIn('Source index',md)
         self.assertNotIn('章节覆盖',page)
