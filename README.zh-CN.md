@@ -20,7 +20,7 @@ Book Cheatsheet 是一套面向 AI Agent 的书籍知识压缩技能，采用 Ag
 | --- | --- | --- |
 | `full` | 完整知识存档、深度学习与检索 | A3 横向六栏 |
 | `essential` | 高频回顾、记忆与实践 | 手机友好单栏、A4 纵向打印 |
-| `both`（默认） | 一次提取，同时生成两版 | 独立文件，互不覆盖 |
+| `both`（默认） | 一次提取，同时生成两版 | 一体化 HTML，默认精华版，可切换完整版 |
 
 精华版以约 3–5 分钟阅读为目标，根据书籍类型选用一句话主旨、思维模型、关键原则、情境决策、行动自省和极简记忆。先完成可追溯的知识提取，再二次筛选，不删减完整版。生成模式与来源覆盖状态 full/partial/overview 是两套独立概念。
 
@@ -96,14 +96,20 @@ python scripts/render.py examples/demo.json --out output --paper A4 --columns 4
 
 ```bash
 python scripts/render_essential.py examples/demo.json examples/essential.demo.json --out output
+python scripts/render_unified.py output/cheatsheet.html output/essential.html --out output/reader.html
 ```
 
 详见 [精华版规范](references/essential.md)。脚本不会自动提炼书籍；语义筛选与核对由宿主 AI 完成。
+
+打开 `output/reader.html`，默认精华版，顶部一键切换完整知识，打印按当前版式输出。云盘预览可能阻止脚本或内嵌页面，建议下载后用浏览器打开。
+
+知识库默认一本书一个目录，主目录只保存以书名命名的一体化 HTML；完整 JSON 底稿放入 `_assets/`，独立 HTML、Markdown、PDF 与精华 JSON 按需保留（如需要精确重新生成精华版，应保留精华 JSON）。原生成脚本和数据协议保持兼容。
 
 ## Output
 
 | Format | Description |
 | --- | --- |
+| `reader.html` | 默认一体化阅读入口，精华与完整知识切换 |
 | `book.json` | AI 提取的结构化知识数据，保留来源及覆盖记录 |
 | `cheatsheet.html` | 独立交互式阅读网页，支持搜索、筛选、随机回顾和主题切换 |
 | `cheatsheet.md` | 纯文本知识文档，便于归档和二次编辑 |
@@ -133,7 +139,8 @@ book-cheatsheet/
 ├── scripts/
 │   ├── validate.py
 │   ├── render.py
-│   └── render_essential.py
+│   ├── render_essential.py
+│   └── render_unified.py
 ├── examples/
 │   ├── demo-source.md
 │   ├── demo.json
@@ -164,7 +171,7 @@ python -m unittest discover -s tests -v
 
 测试覆盖数据结构、引用关系、章节覆盖、重复 ID、HTML 转义及完整内容渲染。GitHub Actions 配置了 Python 3.9 和 3.12 的自动测试。
 
-当前版本为 v0.4.0，欢迎通过 Issues 提交问题与功能建议。
+当前版本为 v0.5.0，欢迎通过 Issues 提交问题与功能建议。
 
 
 ## Agensi 发行包

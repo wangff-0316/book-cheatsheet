@@ -36,3 +36,8 @@ The AI performs selection; the standard-library renderer validates references an
 ## Review / 检查
 
 Verify each selected entry against the base IDs and original sources; check paraphrases, assumptions, caveats, AI labels, edition/scope and omissions. Check reading time qualitatively, mobile readability, print and actual page count if PDF exists. Disclose tests not run. Structural checks are not semantic verification. Never publish user-provided material by default.
+
+
+## Unified archive (v0.5.0) / 一体化存档
+
+In both mode, render the two standalone pages as intermediates, then combine them with `python scripts/render_unified.py cheatsheet.html essential.html --out reader.html`. Default archive: one reading HTML plus full JSON in _assets; optionally preserve essential.json for exact regeneration. Separate editions and PDF are supported on request. / 默认单一阅读入口，详细版与精华版均不丢失。

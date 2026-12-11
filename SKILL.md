@@ -4,7 +4,7 @@ description: "Convert books, textbooks, ebooks and reading highlights into full 
 license: MIT
 compatibility: "Requires an agent that can read source material. Optional rendering uses Python 3.9+; PDF export requires a browser or PDF tool."
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Book Cheatsheet | 书籍知识压缩
@@ -17,9 +17,9 @@ Default to **both** unless the user explicitly requests one edition. Output edit
 
 - `full`: the existing comprehensive, searchable A3 reference; follow all original extraction, validation, rendering and review rules.
 - `essential`: a short, comfortable reading sheet for repeated review; read the available source and build the validated knowledge base first, but deliver only the essential edition unless the user requests the base.
-- `both`: extract and validate once, then derive the essential edition from that same knowledge base. Deliver both, without deleting or filtering the full edition.
+- `both`: extract and validate once, then derive the essential edition from that same knowledge base. Combine both into one standalone HTML reader, defaulting to essential, without deleting or filtering the full edition. Separate editions remain available on request.
 
-Read [references/essential.md](references/essential.md) for essential selection, content structure, provenance, file names and rendering. Lead with the essential HTML in the delivery links. Preserve source scope and limitations in both editions.
+Read [references/essential.md](references/essential.md) for essential selection, content structure, provenance, file names and rendering. Lead with the unified HTML in both mode; lead with essential HTML in essential-only mode. Preserve source scope and limitations in both editions.
 
 ## 1. Source and scope
 
@@ -62,10 +62,18 @@ python scripts/render_essential.py /path/to/book.json /path/to/essential.json --
 
 The independent script validates essential structure and knowledge IDs, then writes `essential.html` and `essential.md` without overwriting full outputs. The host AI selects and synthesizes knowledge; the script does not summarize automatically. Essential HTML is offline, readable on phones, and printable in A4 portrait. For Agensi, run the delivered essential script independently after validating the base with the delivered validator.
 
+For both mode, combine the two generated HTML documents:
+
+```bash
+python scripts/render_unified.py /path/to/output/cheatsheet.html /path/to/output/essential.html --out /path/to/output/reader.html
+```
+
+This offline wrapper preserves both documents and their original styles and interactive tools. Its fixed edition switch starts on essential; full preserves its search/filter state when switching back. The top print button prints the selected edition, restoring full content in full mode. No external dependencies; the script also runs independently in the Agensi package. Test the actual browser (cloud previews may block embedded HTML or scripts); disclose untested cases. In knowledge-base archiving, default to one book folder, one unified HTML named after the book, and the full JSON in `_assets/`. Keep essential.json and other intermediates only if requested or needed for exact regeneration. PDF, separate HTML and Markdown remain supported on request; do not archive redundant copies by default. Never delete existing files unless the user approves and the replacement is verified.
+
 ## 5. Review and print
 
 Read [references/quality.md](references/quality.md) and [references/layout.md](references/layout.md). Verify content against the source, then check layout, readable text, page breaks and clipping. When browser execution is available, test search, combined filters, reset, collapse, random review, dark mode, phone layout and full-content print after filtering; disclose any tests not executed. Export a searchable PDF only when an actual PDF or browser tool is available; otherwise deliver HTML/Markdown and explain how to print. Never shrink text or truncate content merely to fit a fixed page count.
 
 ## 6. Deliver and disclose
 
-Provide the requested edition(s) in JSON, HTML and Markdown when tools permit, plus separate PDFs only if actually generated. In essential-only mode, retain the validated base internally and include source locators in essential deliverables; offer the base on request. For both, deliver the original book.json/cheatsheet files and essential.json/essential files. Verify that essential claims map to base IDs and retain necessary caveats; report selection as selective, not exhaustive. State edition, actual source range, chapter coverage, gaps, unverified content and checks not run. Report page count only if measured. Do not invent citations, page numbers or coverage percentages. Do not publish user material without explicit permission.
+Provide the requested edition(s) in JSON, HTML and Markdown when tools permit, plus separate PDFs only if actually generated. In essential-only mode, retain the validated base internally and include source locators in essential deliverables; offer the base on request. For both, deliver unified HTML and the base JSON by default; offer separate HTML, essential JSON, Markdown and verified PDFs on request. Keep the two intermediate HTML files until the unified output has been checked. Verify that essential claims map to base IDs and retain necessary caveats; report selection as selective, not exhaustive. State edition, actual source range, chapter coverage, gaps, unverified content and checks not run. Report page count only if measured. Do not invent citations, page numbers or coverage percentages. Do not publish user material without explicit permission.

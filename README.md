@@ -14,7 +14,7 @@ Book Cheatsheet is an Agent Skill that turns books, textbooks, ebooks and readin
 | --- | --- | --- |
 | `full` | Comprehensive lookup and archive | A3 landscape reference |
 | `essential` | 3–5 minute rereading and recall | Mobile-friendly HTML, A4 portrait print |
-| `both` (default) | Both, from one validated knowledge base | Separate files, no loss of full content |
+| `both` (default) | Both, from one validated knowledge base | One unified HTML reader, no loss of full content |
 
 Ask the host agent for an edition explicitly, or let it create both. Source coverage (full/partial/overview) is a separate concept. The essential edition prioritizes a central thesis, key models and principles, practical decisions, reflection and a short memory recap where relevant. It is selective, not a replacement for the full reference.
 
@@ -44,19 +44,20 @@ The host AI reads and extracts knowledge; this project does not contain a model 
 ### Preview locally
 
 ```bash
-python scripts/validate.py examples/demo.en.json
-python scripts/render.py examples/demo.en.json --out output --paper A3 --columns 6
+python scripts/validate.py examples/demo.json
+python scripts/render.py examples/demo.json --out output --paper A3 --columns 6
 ```
 
 To render a curated essential edition (the supplied sample uses the Chinese original demo):
 
 ```bash
 python scripts/render_essential.py examples/demo.json examples/essential.demo.json --out output
+python scripts/render_unified.py output/cheatsheet.html output/essential.html --out output/reader.html
 ```
 
 The host creates essential.json with references to existing knowledge IDs; the script validates and renders, not automatically summarizes. See [essential guide](references/essential.md).
 
-Open output/cheatsheet.html in a browser (offline works). Search, filter or review five random matching items using the toolbar. Print / PDF always restores the full light-layout sheet, including filtered or collapsed items. Cloud previews may disable scripts; download and open locally. English and Chinese examples are provided. The example is an original miniature textbook, not a benchmark on a real full-length book.
+Open output/reader.html in a browser (offline works), defaulting to essential; switch to full for search and filters. Print from the top toolbar to print the selected edition. For long-term archives, keep reader.html and the full JSON in _assets/; separate HTML, Markdown and PDF are optional. Open output/cheatsheet.html for the independent full reader. Search, filter or review five random matching items using the toolbar. Print / PDF always restores the full light-layout sheet, including filtered or collapsed items. Cloud previews may disable scripts; download and open locally. English and Chinese examples are provided. The example is an original miniature textbook, not a benchmark on a real full-length book.
 
 ## Workflow
 
@@ -91,7 +92,7 @@ tests/                   Automated regression tests
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions tests Python 3.9 and 3.12. Version: 0.4.0.
+GitHub Actions tests Python 3.9 and 3.12. Version: 0.5.0.
 
 ## License
 

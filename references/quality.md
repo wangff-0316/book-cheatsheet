@@ -34,3 +34,8 @@ For publication, include only original or authorized examples and the skill's ow
 ## Essential edition / 精华版
 
 Check every selected entry against its mapped knowledge IDs and original locators; retain essential conditions, identify AI additions, and confirm scope is inherited from the base. Check readable mobile layout and A4 portrait print, and report checks not run. Do not imply exhaustive coverage of the selected edition. / 检查每条精华与底稿及原文一致，必要条件不丢失，AI 应用单独标识；验证手机与 A4 打印，披露未执行检查。精华版不宣称完整覆盖。
+
+
+## Unified reader / 一体版
+
+Verify both embedded documents are preserved, essential opens first, switching preserves full search/filter state, mobile viewport is readable, and printing either edition produces its intended page size and all required knowledge IDs. Report browser/PDF checks not performed. Do not remove redundant archive files before a verified replacement and user approval. / 检查双版完整保留、切换、筛选状态、手机布局与分别打印；未验证前不清理旧文件。

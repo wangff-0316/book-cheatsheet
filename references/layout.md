@@ -22,3 +22,8 @@ Print at 100% where practical, disable browser headers/footers, enable backgroun
 ## Essential edition / 精华版
 
 Use the separate essential renderer for a single-column, comfortable reading layout and A4 portrait print. Target 1–3 pages and 3–5 minutes, not hard limits; allow natural pagination. Source references may be collapsed on screen but must remain available offline and in print. / 精华版独立单栏排版，手机优先，A4 纵向打印；建议 1–3 页，不硬性缩字或删掉必要条件。
+
+
+## Unified reader / 一体化阅读
+
+Use render_unified.py on the two generated standalone HTML pages. Keep their styles and controls isolated in separate embedded documents; default to essential. The top print button restores all full items even if filtered. Test desktop, mobile, offline local browsing and selected-edition print. Browser preview restrictions may disable the wrapper. / 一体版默认精华，顶部切换与打印，保留完整版全部检索功能；无需网络。
