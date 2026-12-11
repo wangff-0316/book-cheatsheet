@@ -20,7 +20,8 @@ Book Cheatsheet 是一套面向 AI Agent 的书籍知识压缩技能，采用 Ag
 - **分级信息压缩** — 通过 P1 / P2 / P3 区分核心知识、支撑知识和补充细节。
 - **来源与覆盖追踪** — 记录版本、章节、原文定位及未读范围，区分作者观点与 AI 推论。
 - **高密度排版** — 默认 A3 横向六栏，支持 A4 横向及 2–6 栏布局。
-- **多格式输出** — 结构化 JSON、独立 HTML、Markdown，以及通过浏览器打印的 PDF。
+- **多格式输出** — 结构化 JSON、交互式独立 HTML、Markdown，以及通过浏览器打印的 PDF。
+- **交互阅读** — 关键词搜索、重要程度与模块筛选、折叠展开、随机回顾最多五条、系统/浅色/深色主题；手机单栏，全部资源内嵌、可离线使用。
 - **本地渲染** — 渲染和结构校验仅使用 Python 标准库，无需额外 API Key 或在线资源。
 
 ## Workflow
@@ -71,7 +72,7 @@ python scripts/validate.py examples/demo.json
 python scripts/render.py examples/demo.json --out output --paper A3 --columns 6
 ```
 
-打开 `output/cheatsheet.html` 即可浏览、搜索和打印。
+用浏览器打开 `output/cheatsheet.html` 即可离线浏览、搜索、筛选与随机回顾。打印时自动恢复全部条目和浅色多栏布局，不受屏幕筛选或折叠影响。云盘预览可能限制脚本，可下载 HTML 后在浏览器打开。
 
 A4 横向四栏示例：
 
@@ -86,7 +87,7 @@ python scripts/render.py examples/demo.json --out output --paper A4 --columns 4
 | Format | Description |
 | --- | --- |
 | `book.json` | AI 提取的结构化知识数据，保留来源及覆盖记录 |
-| `cheatsheet.html` | 独立网页，支持全文搜索及响应式布局 |
+| `cheatsheet.html` | 独立交互式阅读网页，支持搜索、筛选、随机回顾和主题切换 |
 | `cheatsheet.md` | 纯文本知识文档，便于归档和二次编辑 |
 | PDF | 通过浏览器打印或宿主 PDF 工具生成 |
 
@@ -139,7 +140,7 @@ python -m unittest discover -s tests -v
 
 测试覆盖数据结构、引用关系、章节覆盖、重复 ID、HTML 转义及完整内容渲染。GitHub Actions 配置了 Python 3.9 和 3.12 的自动测试。
 
-当前版本为 v0.2.0，欢迎通过 Issues 提交问题与功能建议。
+当前版本为 v0.3.0，欢迎通过 Issues 提交问题与功能建议。
 
 
 ## Agensi 发行包

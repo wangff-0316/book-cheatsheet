@@ -13,7 +13,7 @@ Book Cheatsheet is an Agent Skill that turns books, textbooks, ebooks and readin
 - Chapter-by-chapter extraction of concepts, claims, reasoning, examples, formulas and caveats.
 - Three priority levels (P1/P2/P3), cross-references and explicit chapter coverage.
 - Traceable source locators and separation of author claims from AI inference.
-- Standalone, responsive HTML and Markdown; structured JSON as the source of truth.
+- Standalone interactive HTML: responsive reading, keyword search, priority/module filters, collapsible modules, random five-item review and system/light/dark appearance; Markdown and JSON remain available.
 - Printable A3/A4 landscape layouts with 2–6 columns and natural pagination.
 - User-language content, with English and Chinese rendering labels.
 - Local validation and rendering using only Python 3.9+ standard library.
@@ -38,7 +38,7 @@ python scripts/validate.py examples/demo.en.json
 python scripts/render.py examples/demo.en.json --out output --paper A3 --columns 6
 ```
 
-Open output/cheatsheet.html in a browser. Search with Find and use Print / PDF to export. English and Chinese examples are provided. The example is an original miniature textbook, not a benchmark on a real full-length book.
+Open output/cheatsheet.html in a browser (offline works). Search, filter or review five random matching items using the toolbar. Print / PDF always restores the full light-layout sheet, including filtered or collapsed items. Cloud previews may disable scripts; download and open locally. English and Chinese examples are provided. The example is an original miniature textbook, not a benchmark on a real full-length book.
 
 ## Workflow
 
@@ -73,7 +73,7 @@ tests/                   Automated regression tests
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions tests Python 3.9 and 3.12. Version: 0.2.0.
+GitHub Actions tests Python 3.9 and 3.12. Version: 0.3.0.
 
 ## License
 

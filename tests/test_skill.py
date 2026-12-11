@@ -24,6 +24,20 @@ class TestSkill(unittest.TestCase):
         for m in self.d['modules']:
             for k in m['items']:self.assertIn(k['id'],page);self.assertIn(k['id'],md)
         self.assertIn('@page{size:A4 landscape',page)
+    def test_interactive_reader(self):
+        page,md=render(self.d,'A3',6)
+        for control in ('reader-search','reader-priority','reader-module','reader-theme','reader-review','reader-expand','reader-collapse','reader-reset','reader-count'):
+            self.assertIn(control,page)
+        self.assertIn('class="reader-tools"',page)
+        self.assertIn('type="text/javascript"',page)
+        self.assertIn('.module[hidden],.item[hidden],.module.collapsed .item{display:block!important}',page)
+        self.assertIn('pool.slice(0,5)',page)
+        self.assertNotIn('<script src=',page)
+        self.assertNotIn('reader-tools',md)
+        for i,m in enumerate(self.d['modules']):
+            self.assertIn(f'data-module="{i}"',page)
+            for item in m['items']:
+                self.assertEqual(page.count(f'id="{item["id"]}"'),1)
     def test_language(self):
         english=json.loads((ROOT/'examples/demo.en.json').read_text(encoding='utf-8'))
         self.assertEqual(validate(english),[])

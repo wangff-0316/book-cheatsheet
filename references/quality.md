@@ -6,7 +6,7 @@
 - All author claims have traceable references. Distinguish quotation, paraphrase, AI inference and application.
 - No unread chapter is disguised as covered, and no covered chapter is empty.
 - Run the validator; it checks structure and reference relationships, not factual or semantic correctness.
-- Verify browser visibility and searchable text, print preview and no clipping. Inspect every PDF page if exported. Do not substitute screenshots for a searchable PDF.
+- Verify browser visibility and searchable text, print preview and no clipping. Exercise keyword and combined priority/module filters, reset, collapse/expand, random review, system/light/dark modes and mobile layout. Test printing while filtered or collapsed: every ID must still print. Verify standalone offline and no-JavaScript readability; report browser checks not executed. Inspect every PDF page if exported. Do not substitute screenshots for a searchable PDF.
 
 For publication, include only original or authorized examples and the skill's own materials. Do not bundle user books, private highlights, business data, secrets or unauthorized book-derived content. Publishing requires explicit permission.
 
@@ -24,7 +24,7 @@ For publication, include only original or authorized examples and the skill's ow
 - 所有条目来源可追溯；推论与作者观点区分；引用和转述不混淆。
 - 章节覆盖清单不存在未读伪装已读、无条目的 covered 章节。
 - 运行 validate.py；它只能确认结构与引用关系，不能证明语义正确。
-- 浏览器查验所有内容可见，搜索可用，打印预览无裁切。真实 PDF 导出后逐页查看；不以 HTML 截图代替可搜索 PDF。
+- 浏览器查验所有内容可见，搜索可用，组合筛选、重置、折叠展开、随机回顾、主题切换及手机布局正常。筛选/折叠后打印仍须包含全部 ID。检查离线和禁用脚本时的全文可读性；未执行的浏览器检查如实披露。打印预览无裁切。真实 PDF 导出后逐页查看；不以 HTML 截图代替可搜索 PDF。
 
 ## 发布检查
 
