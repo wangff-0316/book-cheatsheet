@@ -1,9 +1,11 @@
-import copy, json, sys, unittest
+import copy, json, subprocess, sys, tempfile, unittest
+from zipfile import ZipFile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from validate import validate
 from render import render
+from package_agensi import build, FILES
 class TestSkill(unittest.TestCase):
     def setUp(self):self.d=json.loads((ROOT/'examples/demo.json').read_text(encoding='utf-8'))
     def test_valid(self): self.assertEqual(validate(self.d),[])
@@ -22,4 +24,36 @@ class TestSkill(unittest.TestCase):
         for m in self.d['modules']:
             for k in m['items']:self.assertIn(k['id'],page);self.assertIn(k['id'],md)
         self.assertIn('@page{size:A4 landscape',page)
+    def test_language(self):
+        self.d['language']='en-US'
+        page,md=render(self.d,'A4',4)
+        self.assertIn('Chapter coverage',page)
+        self.assertIn('Source index',md)
+        self.assertNotIn('章节覆盖',page)
+    def test_full_requires_covered(self):
+        for chapter in self.d['chapters']:
+            chapter['status']='excluded'
+        self.assertIn('full scope requires at least one covered chapter',validate(self.d))
+    def test_bad_status_type(self):
+        self.d['chapters'][0]['status']=[]
+        self.assertTrue(validate(self.d))
+    def test_agensi_package(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            archive=build(root/'package.zip')
+            other=build(root/'second.zip')
+            self.assertEqual(archive.read_bytes(),other.read_bytes())
+            with ZipFile(archive) as z:
+                self.assertEqual(set(z.namelist()),set(FILES))
+                self.assertTrue(z.read('SKILL.md').startswith(b'---'))
+                for name in ('validate','render'):
+                    (root/(name+'_isolated.py')).write_bytes(z.read('scripts/'+name+'.py'))
+            source=root/'book.json'
+            source.write_text(json.dumps(self.d,ensure_ascii=False),encoding='utf-8')
+            subprocess.run([sys.executable,str(root/'validate_isolated.py'),str(source)],check=True,cwd=root,capture_output=True)
+            out=root/'output'
+            subprocess.run([sys.executable,str(root/'render_isolated.py'),str(source),'--out',str(out),'--paper','A4','--columns','4'],check=True,cwd=root,capture_output=True)
+            expected_page,expected_md=render(self.d,'A4',4)
+            self.assertEqual((out/'cheatsheet.html').read_text(encoding='utf-8'),expected_page)
+            self.assertEqual((out/'cheatsheet.md').read_text(encoding='utf-8'),expected_md)
 if __name__=='__main__':unittest.main()
