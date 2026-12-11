@@ -1,3 +1,19 @@
+# Quality gates
+
+- Verify the edition, chapter list and disclosed gaps against the source actually read.
+- Recheck core claims, definitions, units, formulas, reasoning, conditions and counterexamples chapter by chapter. Report actual checks; sampling is not a full audit.
+- Check every P1 item against its source and review P2/P3 as thoroughly as possible. Disclose unverified entries.
+- All author claims have traceable references. Distinguish quotation, paraphrase, AI inference and application.
+- No unread chapter is disguised as covered, and no covered chapter is empty.
+- Run the validator; it checks structure and reference relationships, not factual or semantic correctness.
+- Verify browser visibility and searchable text, print preview and no clipping. Inspect every PDF page if exported. Do not substitute screenshots for a searchable PDF.
+
+For publication, include only original or authorized examples and the skill's own materials. Do not bundle user books, private highlights, business data, secrets or unauthorized book-derived content. Publishing requires explicit permission.
+
+---
+
+## 中文参考 / Chinese reference
+
 # 质量门槛
 
 ## 必须通过
