@@ -1,3 +1,24 @@
+# Chapter-by-chapter extraction
+
+1. Record the edition and chapter list. For PDF, check selectable text, column order, page mapping, tables and illustrations. If OCR or visual reading is necessary, mark uncertain passages. Read EPUB in spine order, not filename order. Highlights alone cannot establish coverage of unhighlighted content.
+2. Work in chapter order. Capture the location, question, claim and evidence before compressing. Persist a concept index, unresolved references and chapter ledger between batches.
+3. For each item, preserve the source-supported parts of what it is, why it matters and when it applies. Retain conditions, counterexamples, costs and limitations; do not invent missing explanations.
+4. Cite actual printed or PDF page numbers (distinguish them), chapter and section, or paragraph identifier. If only the chapter is known, say so.
+
+| Book type | Prioritize | Avoid |
+| --- | --- | --- |
+| Philosophy, psychology, humanities | Claims, concepts, premises, counterexamples, historical context | Treating opinions as universal facts |
+| Science, engineering, textbooks | Definitions, notation, formulas, units, derivation, assumptions and examples | Omitting key assumptions |
+| Business, management, methods | Mechanisms, frameworks, cases, decisions, costs and failure modes | Keeping only conclusions or successes |
+| Biography and history | Relationships, chronology, motives, conflict, evidence and uncertainty | Inferring causation from chronology alone |
+| Literature | Characters, plot, viewpoint, themes, motifs and textual evidence; mark spoilers | Replacing the reading experience |
+
+For long sources, use semantic chunks with surrounding context. Save every completed batch, deduplicate only after reading, and mark unread chapters rather than filling gaps from memory.
+
+---
+
+## 中文参考 / Chinese reference
+
 # 逐章提取
 
 1. 登记源文档与章节清单。PDF 优先检查可选中文字、双栏顺序、页码映射、表格/图片；扫描件需要可用 OCR 或视觉读取并标记不确定。EPUB 按 spine 阅读，不能按文件名排序。仅划线不能推断未划线内容已覆盖。
