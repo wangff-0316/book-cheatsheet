@@ -1,3 +1,15 @@
+# Layout
+
+A dense reference sheet, not a poster: dark legible text, restrained section colors, light background and compact spacing. Keep text selectable and modules in book order. Print priorities, IDs and citations as text, not color alone.
+
+Defaults: A3 landscape, six columns; A4 landscape, four columns; 2–6 columns supported, around 8.5 pt body. Allow natural pagination. Avoid orphan headings and clipped content. Split long entries when meaningful. Use fewer columns or more pages if text is too small rather than deleting essential information.
+
+Print at 100% where practical, disable browser headers/footers, enable background graphics, and check that the selected paper matches the generated CSS. Responsive screens use fewer columns; small phones use one column. Browser Find searches text; the print button invokes native printing. No remote fonts, CDN or network dependencies; install appropriate local fonts if needed.
+
+---
+
+## 中文参考 / Chinese reference
+
 # 版式规范
 
 参考高密度纸质速查表，而不是海报。深色标题、克制的分类色条、正文深色、浅底、少留白。正文由可选择文本组成，模块顺序为书籍结构顺序。优先级标签、条目 ID、来源定位均可直接读取，不靠颜色单独编码。
