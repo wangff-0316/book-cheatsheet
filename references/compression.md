@@ -1,3 +1,21 @@
+# Compression rules
+
+Use short entries such as topic: conclusion; reasoning; conditions or counterexamples. Each item should be understandable independently, with knowledge IDs linking related items. Merge repetition, not distinct viewpoints.
+
+- P1: core propositions, definitions, required premises and essential conclusions.
+- P2: explanatory mechanisms, evidence, representative cases, secondary claims, boundaries and counterexamples.
+- P3: supplementary details and helpful additional examples.
+
+Density does not mean deleting P2. Keep all meaningful P2 and useful P3, while removing redundant transitions and rhetoric. Preserve useful analogies and attribute them.
+
+Original example: "Frequent task switching takes time to restore context. An urgent task may still justify switching." Compress to "Switching cost: frequent switches increase context recovery time; urgency may justify the cost." Do not turn this into "Never switch tasks."
+
+Use the original chapter structure as the backbone, with specific modules and cross-chapter references. Types: claim, definition, mechanism, example, formula, caveat, inference, application. Keep conflicting claims with context rather than silently reconciling them. Mark external verification separately; do not change the author's meaning.
+
+---
+
+## 中文参考 / Chinese reference
+
 # 压缩规则
 
 ## 信息单元
