@@ -1,0 +1,427 @@
+{
+  "title": "From Problem to Decision",
+  "author": "Book Cheatsheet example",
+  "edition": "Original miniature textbook · v1 (English translation)",
+  "language": "en",
+  "scope": "full",
+  "scope_note": "Covers the six-chapter original miniature textbook included with the skill, not a test of a full-length published book.",
+  "sources": [
+    {
+      "id": "S1",
+      "label": "Original miniature textbook (English translation)",
+      "location": "examples/demo-source.en.md"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "C01",
+      "title": "Define the problem",
+      "status": "covered",
+      "note": "All four source paragraphs are mapped."
+    },
+    {
+      "id": "C02",
+      "title": "Gather evidence",
+      "status": "covered",
+      "note": "All four source paragraphs are mapped."
+    },
+    {
+      "id": "C03",
+      "title": "Build explanations",
+      "status": "covered",
+      "note": "All four source paragraphs are mapped."
+    },
+    {
+      "id": "C04",
+      "title": "Choose an action",
+      "status": "covered",
+      "note": "All four source paragraphs are mapped."
+    },
+    {
+      "id": "C05",
+      "title": "Execute and track",
+      "status": "covered",
+      "note": "All four source paragraphs are mapped."
+    },
+    {
+      "id": "C06",
+      "title": "Review and transfer",
+      "status": "covered",
+      "note": "All four source paragraphs are mapped."
+    }
+  ],
+  "modules": [
+    {
+      "title": "Core knowledge",
+      "chapter": "C01",
+      "items": [
+        {
+          "id": "K0101",
+          "kind": "definition",
+          "priority": 1,
+          "title": "Define the goal",
+          "body": "A goal should describe the state to change, rather than the action to perform.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C01 paragraph 1"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0102",
+          "kind": "claim",
+          "priority": 1,
+          "title": "Constraints",
+          "body": "Record time, budget, authority and risk limits; constraints determine which options are feasible.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C01 paragraph 2"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0103",
+          "kind": "claim",
+          "priority": 2,
+          "title": "Measure success",
+          "body": "Agree on success criteria in advance; do not change them after the results appear.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C01 paragraph 3"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0104",
+          "kind": "mechanism",
+          "priority": 2,
+          "title": "Problem scope",
+          "body": "Break complex tasks into independently verifiable problems; clarify the order when dependencies exist.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C01 paragraph 4"
+            }
+          ],
+          "related": []
+        }
+      ]
+    },
+    {
+      "title": "Core knowledge",
+      "chapter": "C02",
+      "items": [
+        {
+          "id": "K0201",
+          "kind": "definition",
+          "priority": 1,
+          "title": "Evidence sources",
+          "body": "Direct records, verifiable data and firsthand accounts differ in evidential strength; record their sources.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C02 paragraph 1"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0202",
+          "kind": "claim",
+          "priority": 1,
+          "title": "Facts versus hypotheses",
+          "body": "Facts are verifiable observations; hypotheses are explanations awaiting verification. Do not substitute one for the other.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C02 paragraph 2"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0203",
+          "kind": "example",
+          "priority": 2,
+          "title": "Sampling bias",
+          "body": "Surveying only satisfied users overestimates overall satisfaction; consider nonrespondents as well.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C02 paragraph 3"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0204",
+          "kind": "caveat",
+          "priority": 2,
+          "title": "Missing data",
+          "body": "Unobserved is not zero; the missing-data mechanism may affect conclusions.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C02 paragraph 4"
+            }
+          ],
+          "related": []
+        }
+      ]
+    },
+    {
+      "title": "Core knowledge",
+      "chapter": "C03",
+      "items": [
+        {
+          "id": "K0301",
+          "kind": "claim",
+          "priority": 1,
+          "title": "Compare alternatives",
+          "body": "Consider at least one alternative explanation for an observation and identify evidence that distinguishes the explanations.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C03 paragraph 1"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0302",
+          "kind": "caveat",
+          "priority": 1,
+          "title": "Correlation and causation",
+          "body": "Two indicators changing together does not establish causation; a common cause may influence both.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C03 paragraph 2"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0303",
+          "kind": "mechanism",
+          "priority": 2,
+          "title": "Mechanism chain",
+          "body": "Connect cause and effect with verifiable intermediate steps; retain uncertainty when intermediate evidence is missing.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C03 paragraph 3"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0304",
+          "kind": "claim",
+          "priority": 2,
+          "title": "Test counterexamples",
+          "body": "If an explanation accounts for supporting cases but not anomalies, revise its scope.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C03 paragraph 4"
+            }
+          ],
+          "related": []
+        }
+      ]
+    },
+    {
+      "title": "Core knowledge",
+      "chapter": "C04",
+      "items": [
+        {
+          "id": "K0401",
+          "kind": "claim",
+          "priority": 1,
+          "title": "Costs and benefits",
+          "body": "Compare implementation costs, expected benefits and potential losses, not just best-case outcomes.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C04 paragraph 1"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0402",
+          "kind": "claim",
+          "priority": 1,
+          "title": "Reversibility",
+          "body": "Low-cost, reversible decisions suit small experiments; irreversible decisions require stricter advance review.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C04 paragraph 2"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0403",
+          "kind": "mechanism",
+          "priority": 2,
+          "title": "Minimum experiment",
+          "body": "Define a small experiment that tests the key hypothesis; avoid changing too many variables at once.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C04 paragraph 3"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0404",
+          "kind": "claim",
+          "priority": 2,
+          "title": "Stopping conditions",
+          "body": "Before starting, decide when to pause or expand an experiment and how to handle anomalies.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C04 paragraph 4"
+            }
+          ],
+          "related": []
+        }
+      ]
+    },
+    {
+      "title": "Core knowledge",
+      "chapter": "C05",
+      "items": [
+        {
+          "id": "K0501",
+          "kind": "claim",
+          "priority": 1,
+          "title": "Responsibility and deadlines",
+          "body": "Specify an owner, deliverable and completion conditions for each task to avoid diffuse responsibility.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C05 paragraph 1"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0502",
+          "kind": "definition",
+          "priority": 1,
+          "title": "Leading indicators",
+          "body": "Before final results appear, monitor early signals that have a clear relationship to the goal.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C05 paragraph 2"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0503",
+          "kind": "claim",
+          "priority": 2,
+          "title": "Process records",
+          "body": "Record actions, dates and reasons at the time; avoid relying on vague recollections in reviews.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C05 paragraph 3"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0504",
+          "kind": "caveat",
+          "priority": 2,
+          "title": "Metric distortion",
+          "body": "If rewards depend on a single number, people may optimize that number at the expense of the actual goal.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C05 paragraph 4"
+            }
+          ],
+          "related": []
+        }
+      ]
+    },
+    {
+      "title": "Core knowledge",
+      "chapter": "C06",
+      "items": [
+        {
+          "id": "K0601",
+          "kind": "claim",
+          "priority": 1,
+          "title": "Compare results",
+          "body": "Compare expected and actual results; separate the effects of assumptions, execution and environmental changes.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C06 paragraph 1"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0602",
+          "kind": "caveat",
+          "priority": 1,
+          "title": "Survivorship bias",
+          "body": "Do not study only successful projects; failures may reveal more important boundaries.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C06 paragraph 2"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0603",
+          "kind": "claim",
+          "priority": 2,
+          "title": "Extract rules",
+          "body": "Turn experience into conditional judgment rules; revalidate when circumstances change rather than applying them mechanically.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C06 paragraph 3"
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "K0604",
+          "kind": "mechanism",
+          "priority": 2,
+          "title": "Update knowledge",
+          "body": "Keep previous conclusions, reasons for revision and new evidence so knowledge evolves rather than merely accumulating.",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "C06 paragraph 4"
+            }
+          ],
+          "related": []
+        }
+      ]
+    }
+  ]
+}
