@@ -31,7 +31,7 @@ Read [references/compression.md](references/compression.md). Merge redundant wor
 
 ## 4. Structure and render
 
-Follow [references/data-format.md](references/data-format.md), [assets/schema.json](assets/schema.json) and the original example in [examples/demo.json](examples/demo.json). Write `book.json` before rendering. Each author claim must point to a source and a real locator; record chapter status as `covered`, `partial`, `unread` or `excluded`.
+Follow [references/data-format.md](references/data-format.md), [assets/schema.json](assets/schema.json) and the original examples in [examples/demo.en.json](examples/demo.en.json) (English) or [examples/demo.json](examples/demo.json) (Chinese). Write `book.json` before rendering. Each author claim must point to a source and a real locator; record chapter status as `covered`, `partial`, `unread` or `excluded`.
 
 For a local installation, execute from the skill directory, substituting actual paths:
 
