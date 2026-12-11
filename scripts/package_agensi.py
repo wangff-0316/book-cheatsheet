@@ -1,6 +1,5 @@
 """Build a minimal Agensi ZIP from the repository; standard library only."""
 import argparse
-import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -10,6 +9,7 @@ FILES = (
     "references/extraction.md", "references/compression.md",
     "references/data-format.md", "references/layout.md", "references/quality.md",
     "assets/schema.json", "examples/demo-source.md", "examples/demo.json",
+    "examples/demo-source.en.md", "examples/demo.en.json",
     "scripts/validate.py", "scripts/render.py",
 )
 
