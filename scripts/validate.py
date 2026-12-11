@@ -25,7 +25,7 @@ def validate(d):
         if scope=='full': check(status in {'covered','excluded'},f'{key}: full scope contains incomplete chapter')
         if scope=='overview': check(status!='covered',f'{key}: overview cannot be covered')
     for m in records(d,'modules','root'):
-        title=string(m,'title','module'); ch=string(m,'chapter',title); check(ch in chapters,f'{title}: unknown chapter {ch}'); status=chapters.get(ch,{}).get('status')
+        title=string(m,'title','module'); ch=string(m,'chapter',title); check(ch in chapters,f'{title}: unknown chapter {ch}'); status=chapters.get(ch,{}).get('status'); status=status if isinstance(status,str) else ''
         items=records(m,'items',title)
         if items: seen.add(ch)
         for item in items:
@@ -38,6 +38,7 @@ def validate(d):
                 src=string(ref,'source',key); check(src in sources,f'{key}: unknown source {src}'); string(ref,'locator',key)
             links=item.get('related',[]); check(isinstance(links,list) and all(isinstance(x,str) for x in links),f'{key}: invalid related list')
             if isinstance(links,list): related.extend((key,x) for x in links if isinstance(x,str))
+    if scope=='full': check(any(c.get('status')=='covered' for c in chapters.values()),'full scope requires at least one covered chapter')
     for key,c in chapters.items():
         if c.get('status')=='covered': check(key in seen,f'{key}: covered chapter has no module')
     for key,target in related: check(target in ids and key!=target,f'{key}: invalid related target {target}')
