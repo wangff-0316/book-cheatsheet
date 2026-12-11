@@ -24,6 +24,9 @@ def render(d,paper,cols):
     legend='P1 核心 / P2 支撑 / P3 补充 · 来源编号见文末' if zh else 'P1 Core / P2 Support / P3 Detail · Source IDs listed below'
     layout=f'{paper} 横向 / {cols} 栏' if zh else f'{paper} landscape / {cols} columns'
     print_label='打印 / PDF' if zh else 'Print / PDF'
+    colon='：' if zh else ': '
+    left,right=('（','）') if zh else (' (',')')
+    separator='｜' if zh else ' | '
     modules=[]; markdown=[f'# {md(d["title"])} · Cheatsheet',f'{md(d["author"])} | {md(d["edition"])} | {scopes[d["scope"]]}',f'{scope_label}: {md(d["scope_note"])}','']
     chapters={c['id']:c for c in d['chapters']}
     for i,m in enumerate(d['modules']):
@@ -32,15 +35,15 @@ def render(d,paper,cols):
         for k in m['items']:
             refs=('；' if zh else '; ').join(f'{r["source"]} {r["locator"]}' for r in k['refs']) or no_refs
             related=' / '.join(k.get('related',[])); key=esc(k['id']); label=labels[k['kind']]
-            lines.append(f'<article id="{key}" class="item" data-priority="{k["priority"]}" data-kind="{k["kind"]}"><h3><span class="id">{key} · P{k["priority"]}</span> <span class="kind">{label}</span> {esc(k["title"])}：</h3><p>{esc(k["body"])}</p><span class="ref">{esc(refs)}</span>'+ (f'<span class="related">{related_label}: {esc(related)}</span>' if related else '')+'</article>')
-            markdown.append(f'- **{md(k["id"])} / P{k["priority"]} / {label} · {md(k["title"])}**：{md(k["body"])}（{md(refs)}）'+(f' {related_label}: {md(related)}' if related else ''))
+            lines.append(f'<article id="{key}" class="item" data-priority="{k["priority"]}" data-kind="{k["kind"]}"><h3><span class="id">{key} · P{k["priority"]}</span> <span class="kind">{label}</span> {esc(k["title"])}{colon}</h3><p>{esc(k["body"])}</p><span class="ref">{esc(refs)}</span>'+ (f'<span class="related">{related_label}: {esc(related)}</span>' if related else '')+'</article>')
+            markdown.append(f'- **{md(k["id"])} / P{k["priority"]} / {label} · {md(k["title"])}**{colon}{md(k["body"])}{left}{md(refs)}{right}'+(f' {related_label}: {md(related)}' if related else ''))
         modules.append(''.join(lines)+'</section>'); markdown.append('')
     ledger=[f'<footer class="ledger"><h2>{coverage_label}</h2><ul>'];markdown+=[f'## {coverage_label}']
     for c in d['chapters']:
-        t=f'{c["id"]} {c["title"]}｜{statuses[c["status"]]}｜{c["note"]}';ledger.append(f'<li>{esc(t)}</li>');markdown.append('- '+md(t))
+        t=f'{c["id"]} {c["title"]}{separator}{statuses[c["status"]]}{separator}{c["note"]}';ledger.append(f'<li>{esc(t)}</li>');markdown.append('- '+md(t))
     ledger.append(f'</ul><h2>{sources_label}</h2><ul>');markdown+=['',f'## {sources_label}']
     for s in d['sources']:
-        t=f'{s["id"]} {s["label"]}｜{s["location"]}';ledger.append(f'<li>{esc(t)}</li>');markdown.append('- '+md(t))
+        t=f'{s["id"]} {s["label"]}{separator}{s["location"]}';ledger.append(f'<li>{esc(t)}</li>');markdown.append('- '+md(t))
     ledger.append('</ul></footer>')
     page=f'''<!doctype html><html lang="{esc(d['language'])}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(d['title'])} · Cheatsheet</title><style>{css}</style></head><body><main class="sheet"><header><div><h1>{esc(d['title'])} · Cheatsheet</h1><p class="meta">{esc(d['author'])} | {esc(d['edition'])}</p><p><span class="scope">{scopes[d['scope']]}</span> · {esc(d['scope_note'])}</p><div class="legend">{legend} · {layout}</div></div><button type="button" onclick="window.print()">{print_label}</button></header><div class="columns">{''.join(modules)}</div>{''.join(ledger)}</main></body></html>'''
     return page,'\n'.join(markdown)+'\n'
