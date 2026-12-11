@@ -2,134 +2,70 @@
 
 > AI-powered, source-grounded knowledge compression for books.
 
-将书籍转化为高信息密度、可检索、可追溯、可打印的知识速查表。
+[简体中文](README.zh-CN.md) · [MIT License](LICENSE)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB.svg)](https://www.python.org/)
 [![Tests](https://github.com/wangff-0316/book-cheatsheet/actions/workflows/test.yml/badge.svg)](https://github.com/wangff-0316/book-cheatsheet/actions/workflows/test.yml)
 
-## Overview
-
-Book Cheatsheet 是一套面向 AI Agent 的书籍知识压缩技能，采用 Agent Skills 目录结构，将知识提取、信息压缩、来源追踪与多栏排版整合为标准化工作流程。
-
-适用于阅读前建立全局框架、阅读中定位概念与上下文，以及阅读后快速检索和回顾知识。它是原著的辅助阅读工具，而非原著的替代品。
+Book Cheatsheet is an Agent Skill that turns books, textbooks, ebooks and reading highlights into dense, searchable, printable knowledge references. It helps readers preview, look up and revisit knowledge without replacing the original book.
 
 ## Features
 
-- **逐章知识提取** — 保留核心命题、定义、机制、论证、案例、公式、适用条件及反例。
-- **分级信息压缩** — 通过 P1 / P2 / P3 区分核心知识、支撑知识和补充细节。
-- **来源与覆盖追踪** — 记录版本、章节、原文定位及未读范围，区分作者观点与 AI 推论。
-- **高密度排版** — 默认 A3 横向六栏，支持 A4 横向及 2–6 栏布局。
-- **多格式输出** — 结构化 JSON、独立 HTML、Markdown，以及通过浏览器打印的 PDF。
-- **本地渲染** — 渲染和结构校验仅使用 Python 标准库，无需额外 API Key 或在线资源。
+- Chapter-by-chapter extraction of concepts, claims, reasoning, examples, formulas and caveats.
+- Three priority levels (P1/P2/P3), cross-references and explicit chapter coverage.
+- Traceable source locators and separation of author claims from AI inference.
+- Standalone, responsive HTML and Markdown; structured JSON as the source of truth.
+- Printable A3/A4 landscape layouts with 2–6 columns and natural pagination.
+- User-language content, with English and Chinese rendering labels.
+- Local validation and rendering using only Python 3.9+ standard library.
 
-## Workflow
+## Quick start
 
-```text
-Source → Extract → Compress → Validate → Render → Review
-```
-
-| Stage | Description |
-| --- | --- |
-| Source | 读取原文，登记版本、章节目录与可访问范围 |
-| Extract | 逐章提取知识单元及来源定位 |
-| Compress | 合并重复表达，保留知识之间的逻辑关系 |
-| Validate | 检查数据结构、来源引用和章节覆盖 |
-| Render | 生成可搜索、可打印的 HTML 与 Markdown |
-| Review | 对照原文复核内容，检查打印效果 |
-
-## Quick Start
-
-### 1. 使用 AI Agent
-
-在支持 Agent Skills 的客户端中，按照客户端的说明安装整个项目目录；也可让具备仓库读取能力的 AI 助手直接读取本仓库。
-
-```bash
-git clone https://github.com/wangff-0316/book-cheatsheet.git
-```
-
-提供电子书或原文，并发送以下指令：
+Install the skill directory in an Agent Skills-compatible client, or ask an agent with repository access to read SKILL.md and its references. Provide a book or authorized source and ask:
 
 ```text
-使用 Book Cheatsheet Skill，读取 SKILL.md 及相关规范，
-将提供的书籍制作成中文高密度知识速查表。
-逐章提取知识、保留论证与适用条件、标注原文出处。
-默认采用 A3 横向六栏排版，输出 JSON、HTML、Markdown，
-并在具备 PDF 生成能力时导出和检查 PDF。
+Use Book Cheatsheet to create a source-grounded knowledge reference.
+Extract chapter by chapter, preserve reasoning and caveats, and cite real
+source locations. Use my language and generate JSON, HTML and Markdown.
+Export PDF only if you can generate and verify it.
 ```
 
-本项目不内置大模型，也不会自动读取或联网下载书籍。知识提取由宿主 AI 完成。
+The host AI reads and extracts knowledge; this project does not contain a model or automatically download books.
 
-### 2. 本地预览排版
-
-环境要求：Python 3.9 或以上，无需安装第三方 Python 包。
-
-在仓库根目录运行：
+### Preview locally
 
 ```bash
 python scripts/validate.py examples/demo.json
 python scripts/render.py examples/demo.json --out output --paper A3 --columns 6
 ```
 
-打开 `output/cheatsheet.html` 即可浏览、搜索和打印。
+Open output/cheatsheet.html in a browser. Search with Find and use Print / PDF to export. The example is an original miniature textbook, not a benchmark on a real full-length book.
 
-A4 横向四栏示例：
+## Workflow
+
+Source → Extract → Compress → Validate → Render → Review
+
+Scope must reflect what was actually read: full (complete source), partial (excerpts/highlights/incomplete access), or overview (title or external overview). Structural validation does not establish source accuracy.
+
+## Agensi package
 
 ```bash
-python scripts/render.py examples/demo.json --out output --paper A4 --columns 4
+python scripts/package_agensi.py
 ```
 
-随仓库提供的示例为原创微型教材，仅用于验证结构和排版。
+Upload dist/book-cheatsheet-agensi.zip to Agensi. It contains SKILL.md at the root and only the skill's required text assets and scripts. Its renderer embeds the validator and CSS, so each delivered script can run independently from a temporary file. The repository retains modular source files for maintenance.
 
-## Output
+GitHub Actions also builds the ZIP as a downloadable artifact named book-cheatsheet-agensi.
 
-| Format | Description |
-| --- | --- |
-| `book.json` | AI 提取的结构化知识数据，保留来源及覆盖记录 |
-| `cheatsheet.html` | 独立网页，支持全文搜索及响应式布局 |
-| `cheatsheet.md` | 纯文本知识文档，便于归档和二次编辑 |
-| PDF | 通过浏览器打印或宿主 PDF 工具生成 |
-
-打印建议：选择与生成参数一致的纸张、横向布局、开启背景图形、关闭浏览器页眉页脚，并检查实际分页。页数随内容变化，不强制将整本书压缩到固定页数。
-
-## Project Structure
+## Project structure
 
 ```text
-book-cheatsheet/
-├── SKILL.md
-├── README.md
-├── LICENSE
-├── references/
-│   ├── extraction.md
-│   ├── compression.md
-│   ├── data-format.md
-│   ├── layout.md
-│   └── quality.md
-├── assets/
-│   ├── schema.json
-│   └── style.css
-├── scripts/
-│   ├── validate.py
-│   └── render.py
-├── examples/
-│   ├── demo-source.md
-│   └── demo.json
-├── tests/
-│   └── test_skill.py
-└── .github/
-    └── workflows/
-        └── test.yml
+SKILL.md                 Agent workflow
+references/              Bilingual extraction, layout and quality guides
+assets/                  JSON schema and CSS
+scripts/                 Validator, renderer and Agensi packager
+examples/                Original source and structured example
+tests/                   Automated regression tests
 ```
-
-## Source Coverage
-
-| Mode | Input |
-| --- | --- |
-| `full` | 已实际读取并登记完整原著范围 |
-| `partial` | 原文节选、部分章节或读书划线 |
-| `overview` | 书名、介绍或外部概览，无法核实完整原文 |
-
-覆盖状态必须如实记录。结构校验不等同于语义正确性验证，生成结果仍需结合原文复核。
 
 ## Development
 
@@ -137,10 +73,8 @@ book-cheatsheet/
 python -m unittest discover -s tests -v
 ```
 
-测试覆盖数据结构、引用关系、章节覆盖、重复 ID、HTML 转义及完整内容渲染。GitHub Actions 配置了 Python 3.9 和 3.12 的自动测试。
-
-当前版本为早期版本（v0.1.0），欢迎通过 Issues 提交问题与功能建议。
+GitHub Actions tests Python 3.9 and 3.12. Version: 0.2.0.
 
 ## License
 
-[MIT](LICENSE)。许可证适用于本项目的原创代码、规范及示例，不授予第三方书籍、图片或其他材料的传播权。用户应确保其输入和公开发布的内容具有相应使用权限。
+MIT applies to original project code, documentation and examples, not to third-party books or materials. Users are responsible for permissions to use and distribute their sources.
