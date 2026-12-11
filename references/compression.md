@@ -35,3 +35,8 @@ Use the original chapter structure as the backbone, with specific modules and cr
 以原著目录为主骨架，章节内按问题域组织；跨章主题可以另建索引，不要因此抹去原著结构。每个模块包含若干条目，标题尽量具体。作者的论断和推论用 `claim`；定义用 `definition`；案例用 `example`；公式用 `formula`；边界用 `caveat`；AI 推论、行动建议用 `inference`、`application`。
 
 对于相互冲突的作者观点，保留双方及各自上下文；不擅自调和。不把旧时代的经验、统计或偏见当作当代共识。外部核查若有必要，独立标注，不改写作者原意。
+
+
+## Essential edition / 精华版
+
+The completeness requirements above apply to the full knowledge base. Only after extraction, derive a selective reading edition using [essential.md](essential.md). Do not remove P2/P3 from the base or confuse a priority filter with a semantic synthesis. / 上述完整性要求适用于完整版知识底稿；精华版另行提炼，不改写原有覆盖状态。

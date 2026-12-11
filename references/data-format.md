@@ -38,3 +38,8 @@ The machine-readable contract is in `assets/schema.json`. Minimal example:
 - modules: 章节 ID 必须存在；作者知识不得归入未读或排除章节；每章至少有一个条目才可标记 covered。
 - items: 全局唯一 ID；kind 为 claim / definition / mechanism / example / formula / caveat / inference / application；priority 为 1 / 2 / 3。正文纯文本，不使用原始 HTML；每条 refs 至少一项（overview 中仅推断或应用可为空）。refs 的 source 指向来源，locator 为具体可复查位置；related 是其他条目的 ID。
 - scope_note 描述实际覆盖、缺口、未核实内容；不要求伪精确的覆盖率。
+
+
+## Essential edition / 精华版
+
+The v1 book.json contract is unchanged. The independent essential.json contract is documented in [essential.md](essential.md); its entries link to existing knowledge IDs and inherit metadata and coverage from book.json. Never pass essential.json to the original full validator. / 保留原有数据协议，精华版为单独的派生文件。

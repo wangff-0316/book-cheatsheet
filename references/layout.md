@@ -17,3 +17,8 @@ Print at 100% where practical, disable browser headers/footers, enable backgroun
 默认 A3 横向六栏（约 8.5pt 正文），A4 横向四栏（约 8.5pt），支持 2–6 栏。采用自然多栏分页而非固定高度裁切；模块标题避免孤行，条目可跨页，超长条目建议拆成更小单元。若实际打印太小，改用少栏/增加页数，不能删掉关键内容。打印时建议 100% 比例、关闭浏览器页眉页脚、开启背景图形；检查打印预览实际纸型与 CSS 一致。
 
 屏幕阅读与打印独立：宽屏最多六栏，中等屏幕最多三栏，手机单栏。内嵌工具栏支持关键词搜索（含编号与来源）、P1/P2/P3 筛选、章节/模块筛选、折叠展开、当前范围随机回顾最多五条、重置及跟随系统/浅色/深色。打印按钮调用浏览器原生打印，打印时忽略筛选和折叠，恢复全部条目及原浅色多栏版式。无需联网、外部字体或 CDN。关闭 JavaScript 仍能阅读全文；云盘预览可能禁用脚本，应下载后用浏览器打开。
+
+
+## Essential edition / 精华版
+
+Use the separate essential renderer for a single-column, comfortable reading layout and A4 portrait print. Target 1–3 pages and 3–5 minutes, not hard limits; allow natural pagination. Source references may be collapsed on screen but must remain available offline and in print. / 精华版独立单栏排版，手机优先，A4 纵向打印；建议 1–3 页，不硬性缩字或删掉必要条件。

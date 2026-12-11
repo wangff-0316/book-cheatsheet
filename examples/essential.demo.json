@@ -1,0 +1,130 @@
+{
+  "sections": [
+    {
+      "type": "thesis",
+      "title": "一句话读懂",
+      "items": [
+        {
+          "title": "让决策可检验",
+          "body": "先定义目标，再用证据检验假设，最后以结果更新判断。",
+          "kind": "author",
+          "knowledge_ids": [
+            "K0101",
+            "K0202",
+            "K0603"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "model",
+      "title": "核心模型",
+      "items": [
+        {
+          "title": "目标 → 证据 → 实验 → 复盘",
+          "body": "确定成功标准；区分事实与假设；先做可验证的小实验；对照预期与实际。",
+          "kind": "author",
+          "knowledge_ids": [
+            "K0103",
+            "K0202",
+            "K0403",
+            "K0601"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "principles",
+      "title": "五条关键原则",
+      "items": [
+        {
+          "title": "明确约束",
+          "body": "时间、预算、权限和风险决定方案是否可行。",
+          "kind": "author",
+          "knowledge_ids": [
+            "K0102"
+          ]
+        },
+        {
+          "title": "缺失不是零",
+          "body": "缺失机制可能改变结论。",
+          "kind": "author",
+          "knowledge_ids": [
+            "K0204"
+          ]
+        },
+        {
+          "title": "相关不等于因果",
+          "body": "共同原因可能使两个指标同时变化。",
+          "kind": "author",
+          "knowledge_ids": [
+            "K0302"
+          ]
+        },
+        {
+          "title": "可逆决策小步试验",
+          "body": "不可逆决策需要更严格的预审。",
+          "kind": "author",
+          "knowledge_ids": [
+            "K0402"
+          ]
+        },
+        {
+          "title": "避免指标异化",
+          "body": "不要让单一数字的激励损害真正目标。",
+          "kind": "author",
+          "knowledge_ids": [
+            "K0504"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "decisions",
+      "title": "情境决策",
+      "items": [
+        {
+          "title": "发现两个指标同时下降",
+          "body": "先寻找共同原因与替代解释，再设计可以区分它们的证据检验。",
+          "kind": "application",
+          "knowledge_ids": [
+            "K0301",
+            "K0302"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "行动自省",
+      "items": [
+        {
+          "title": "实验前问自己",
+          "body": "成功、停止与扩展的条件是否已经写清楚？",
+          "kind": "application",
+          "knowledge_ids": [
+            "K0103",
+            "K0404"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "memory",
+      "title": "极简记忆",
+      "items": [
+        {
+          "title": "记住四步",
+          "body": "定目标、辨证据、小步试、按结果改。",
+          "kind": "author",
+          "knowledge_ids": [
+            "K0101",
+            "K0202",
+            "K0403",
+            "K0603"
+          ]
+        }
+      ]
+    }
+  ]
+}

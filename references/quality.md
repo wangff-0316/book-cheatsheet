@@ -29,3 +29,8 @@ For publication, include only original or authorized examples and the skill's ow
 ## 发布检查
 
 保留生成规范和自有示例；不默认附带用户原书、个人划线、商业资料、API key 或版权不明的整书衍生物。可公开与可在私人环境分析是不同问题。没有明确授权不自动发布。
+
+
+## Essential edition / 精华版
+
+Check every selected entry against its mapped knowledge IDs and original locators; retain essential conditions, identify AI additions, and confirm scope is inherited from the base. Check readable mobile layout and A4 portrait print, and report checks not run. Do not imply exhaustive coverage of the selected edition. / 检查每条精华与底稿及原文一致，必要条件不丢失，AI 应用单独标识；验证手机与 A4 打印，披露未执行检查。精华版不宣称完整覆盖。

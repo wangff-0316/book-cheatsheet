@@ -10,7 +10,8 @@ FILES = (
     "references/data-format.md", "references/layout.md", "references/quality.md",
     "assets/schema.json", "examples/demo-source.md", "examples/demo.json",
     "examples/demo-source.en.md", "examples/demo.en.json",
-    "scripts/validate.py", "scripts/render.py",
+    "scripts/validate.py", "scripts/render.py", "scripts/render_essential.py",
+    "references/essential.md", "examples/essential.demo.json",
 )
 
 def standalone_renderer():

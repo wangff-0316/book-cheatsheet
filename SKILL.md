@@ -1,15 +1,25 @@
 ---
 name: book-cheatsheet
-description: "Convert books, textbooks, ebooks and reading highlights into dense, searchable, printable knowledge cheatsheets with traceable sources and chapter coverage. Use for reading companions, knowledge compression and chapter-by-chapter extraction, not generic book reviews."
+description: "Convert books, textbooks, ebooks and reading highlights into full knowledge references and concise essential review sheets with traceable sources and chapter coverage. Use for reading companions, knowledge compression and chapter-by-chapter extraction, not generic book reviews."
 license: MIT
 compatibility: "Requires an agent that can read source material. Optional rendering uses Python 3.9+; PDF export requires a browser or PDF tool."
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Book Cheatsheet | 书籍知识压缩
 
 Create a practical reading companion for preview, lookup and review. Prioritize accuracy over coverage, coverage over page count, and retrieval over decoration. Do not replace the book with a handful of quotes or promise complete mastery.
+
+## 0. Choose the output edition
+
+Default to **both** unless the user explicitly requests one edition. Output edition is independent of source `scope` (full/partial/overview).
+
+- `full`: the existing comprehensive, searchable A3 reference; follow all original extraction, validation, rendering and review rules.
+- `essential`: a short, comfortable reading sheet for repeated review; read the available source and build the validated knowledge base first, but deliver only the essential edition unless the user requests the base.
+- `both`: extract and validate once, then derive the essential edition from that same knowledge base. Deliver both, without deleting or filtering the full edition.
+
+Read [references/essential.md](references/essential.md) for essential selection, content structure, provenance, file names and rendering. Lead with the essential HTML in the delivery links. Preserve source scope and limitations in both editions.
 
 ## 1. Source and scope
 
@@ -44,10 +54,18 @@ For an Agensi-delivered package, run each delivered script unchanged as an indep
 
 The renderer produces standalone `cheatsheet.html` and `cheatsheet.md`. HTML is a first-class interactive reading artifact: responsive columns, full-text keyword search (including IDs and source locators), P1/P2/P3 and chapter/module filters, collapsible modules, random review of up to five matching items, system/light/dark appearance, and reset. All CSS/JavaScript is embedded; content remains readable without JavaScript. Print always restores every item and the original light A3/A4 layout regardless of screen filters. Preserve the HTML for long-term offline reading alongside Markdown, JSON and any verified PDF. Deliver the input `book.json` alongside them. If execution is unavailable, provide Markdown using the same structure and disclose that validation/rendering were not executed. Scripts validate structure, not semantic accuracy.
 
+For `essential` and `both`, write a separate `essential.json` following the essential guide. Do not modify `book.json` to remove items or falsify chapter coverage. Run:
+
+```bash
+python scripts/render_essential.py /path/to/book.json /path/to/essential.json --out /path/to/output
+```
+
+The independent script validates essential structure and knowledge IDs, then writes `essential.html` and `essential.md` without overwriting full outputs. The host AI selects and synthesizes knowledge; the script does not summarize automatically. Essential HTML is offline, readable on phones, and printable in A4 portrait. For Agensi, run the delivered essential script independently after validating the base with the delivered validator.
+
 ## 5. Review and print
 
 Read [references/quality.md](references/quality.md) and [references/layout.md](references/layout.md). Verify content against the source, then check layout, readable text, page breaks and clipping. When browser execution is available, test search, combined filters, reset, collapse, random review, dark mode, phone layout and full-content print after filtering; disclose any tests not executed. Export a searchable PDF only when an actual PDF or browser tool is available; otherwise deliver HTML/Markdown and explain how to print. Never shrink text or truncate content merely to fit a fixed page count.
 
 ## 6. Deliver and disclose
 
-Provide JSON, HTML and Markdown when tools permit, plus PDF only if actually generated. State edition, actual source range, chapter coverage, gaps, unverified content and checks not run. Report page count only if measured. Do not invent citations, page numbers or coverage percentages. Do not publish user material without explicit permission.
+Provide the requested edition(s) in JSON, HTML and Markdown when tools permit, plus separate PDFs only if actually generated. In essential-only mode, retain the validated base internally and include source locators in essential deliverables; offer the base on request. For both, deliver the original book.json/cheatsheet files and essential.json/essential files. Verify that essential claims map to base IDs and retain necessary caveats; report selection as selective, not exhaustive. State edition, actual source range, chapter coverage, gaps, unverified content and checks not run. Report page count only if measured. Do not invent citations, page numbers or coverage percentages. Do not publish user material without explicit permission.

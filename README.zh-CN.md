@@ -14,6 +14,16 @@ Book Cheatsheet 是一套面向 AI Agent 的书籍知识压缩技能，采用 Ag
 
 适用于阅读前建立全局框架、阅读中定位概念与上下文，以及阅读后快速检索和回顾知识。它是原著的辅助阅读工具，而非原著的替代品。
 
+## 双版本输出
+
+| 生成模式 | 用途 | 默认版式 |
+| --- | --- | --- |
+| `full` | 完整知识存档、深度学习与检索 | A3 横向六栏 |
+| `essential` | 高频回顾、记忆与实践 | 手机友好单栏、A4 纵向打印 |
+| `both`（默认） | 一次提取，同时生成两版 | 独立文件，互不覆盖 |
+
+精华版以约 3–5 分钟阅读为目标，根据书籍类型选用一句话主旨、思维模型、关键原则、情境决策、行动自省和极简记忆。先完成可追溯的知识提取，再二次筛选，不删减完整版。生成模式与来源覆盖状态 full/partial/overview 是两套独立概念。
+
 ## Features
 
 - **逐章知识提取** — 保留核心命题、定义、机制、论证、案例、公式、适用条件及反例。
@@ -53,9 +63,9 @@ git clone https://github.com/wangff-0316/book-cheatsheet.git
 
 ```text
 使用 Book Cheatsheet Skill，读取 SKILL.md 及相关规范，
-将提供的书籍制作成中文高密度知识速查表。
+将提供的书籍制作成中文知识速查表，同时生成完整版和精华版（both）。
 逐章提取知识、保留论证与适用条件、标注原文出处。
-默认采用 A3 横向六栏排版，输出 JSON、HTML、Markdown，
+完整版采用 A3 横向六栏，精华版采用手机友好单栏及 A4 纵向打印，输出 JSON、HTML、Markdown，
 并在具备 PDF 生成能力时导出和检查 PDF。
 ```
 
@@ -82,6 +92,14 @@ python scripts/render.py examples/demo.json --out output --paper A4 --columns 4
 
 随仓库提供的示例为原创微型教材，仅用于验证结构和排版。
 
+精华版示例（由 AI 人工筛选、关联完整知识 ID 后再渲染）：
+
+```bash
+python scripts/render_essential.py examples/demo.json examples/essential.demo.json --out output
+```
+
+详见 [精华版规范](references/essential.md)。脚本不会自动提炼书籍；语义筛选与核对由宿主 AI 完成。
+
 ## Output
 
 | Format | Description |
@@ -89,7 +107,9 @@ python scripts/render.py examples/demo.json --out output --paper A4 --columns 4
 | `book.json` | AI 提取的结构化知识数据，保留来源及覆盖记录 |
 | `cheatsheet.html` | 独立交互式阅读网页，支持搜索、筛选、随机回顾和主题切换 |
 | `cheatsheet.md` | 纯文本知识文档，便于归档和二次编辑 |
-| PDF | 通过浏览器打印或宿主 PDF 工具生成 |
+| `essential.json` | 精华版数据及完整知识 ID 映射 |
+| `essential.html` / `essential.md` | 舒适阅读版及纯文本版，保留可查来源 |
+| PDF | 分版本通过浏览器打印或宿主 PDF 工具生成 |
 
 打印建议：选择与生成参数一致的纸张、横向布局、开启背景图形、关闭浏览器页眉页脚，并检查实际分页。页数随内容变化，不强制将整本书压缩到固定页数。
 
@@ -105,18 +125,22 @@ book-cheatsheet/
 │   ├── compression.md
 │   ├── data-format.md
 │   ├── layout.md
-│   └── quality.md
+│   ├── quality.md
+│   └── essential.md
 ├── assets/
 │   ├── schema.json
 │   └── style.css
 ├── scripts/
 │   ├── validate.py
-│   └── render.py
+│   ├── render.py
+│   └── render_essential.py
 ├── examples/
 │   ├── demo-source.md
-│   └── demo.json
+│   ├── demo.json
+│   └── essential.demo.json
 ├── tests/
-│   └── test_skill.py
+│   ├── test_skill.py
+│   └── test_essential.py
 └── .github/
     └── workflows/
         └── test.yml
@@ -140,7 +164,7 @@ python -m unittest discover -s tests -v
 
 测试覆盖数据结构、引用关系、章节覆盖、重复 ID、HTML 转义及完整内容渲染。GitHub Actions 配置了 Python 3.9 和 3.12 的自动测试。
 
-当前版本为 v0.3.0，欢迎通过 Issues 提交问题与功能建议。
+当前版本为 v0.4.0，欢迎通过 Issues 提交问题与功能建议。
 
 
 ## Agensi 发行包
