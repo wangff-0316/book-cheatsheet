@@ -34,11 +34,11 @@ The host AI reads and extracts knowledge; this project does not contain a model 
 ### Preview locally
 
 ```bash
-python scripts/validate.py examples/demo.json
-python scripts/render.py examples/demo.json --out output --paper A3 --columns 6
+python scripts/validate.py examples/demo.en.json
+python scripts/render.py examples/demo.en.json --out output --paper A3 --columns 6
 ```
 
-Open output/cheatsheet.html in a browser. Search with Find and use Print / PDF to export. The example is an original miniature textbook, not a benchmark on a real full-length book.
+Open output/cheatsheet.html in a browser. Search with Find and use Print / PDF to export. English and Chinese examples are provided. The example is an original miniature textbook, not a benchmark on a real full-length book.
 
 ## Workflow
 
