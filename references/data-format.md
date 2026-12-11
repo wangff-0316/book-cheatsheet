@@ -1,3 +1,23 @@
+# JSON data contract v1
+
+The machine-readable contract is in `assets/schema.json`. Minimal example:
+
+```json
+{"title":"Example book","author":"Author","edition":"Edition","language":"en","scope":"partial","scope_note":"Excerpt from chapter one only","sources":[{"id":"S1","label":"Chapter one excerpt","location":"User-supplied file"}],"chapters":[{"id":"C1","title":"Chapter one","status":"partial","note":"Excerpt only"}],"modules":[{"title":"Topic","chapter":"C1","items":[{"id":"K01","kind":"claim","priority":1,"title":"Key point","body":"Concise content.","refs":[{"source":"S1","locator":"Chapter one, paragraph 1"}],"related":[]}]}]}
+```
+
+- scope: full / partial / overview. Full requires at least one covered chapter; other chapters must be covered or explicitly excluded. Overview cannot mark a chapter covered.
+- sources: unique ID, label and location (text; no automatic network access).
+- chapters: unique ID, title, status (covered / partial / unread / excluded) and nonempty note.
+- modules: valid chapter ID, title, nonempty items. Author knowledge cannot be assigned to unread or excluded chapters. Covered chapters require at least one item.
+- items: globally unique ID, kind (claim / definition / mechanism / example / formula / caveat / inference / application), integer priority 1–3, title, plain-text body, refs and optional related IDs. Refs require a known source and genuine locator. Only overview inference/application can have empty refs.
+- scope_note describes actual coverage, gaps and unverified material. Do not invent numerical coverage rates.
+- language: BCP 47-style tag such as en, zh-CN or fr. The renderer localizes interface labels in Chinese or English; other languages retain user-authored content and use English interface labels.
+
+---
+
+## 中文参考 / Chinese reference
+
 # JSON 数据协议 v1
 
 完整机器可读约束见 `assets/schema.json`。最小结构：
