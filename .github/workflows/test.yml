@@ -18,3 +18,10 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python scripts/validate.py examples/demo.json
       - run: python scripts/render.py examples/demo.json --out output --paper A3 --columns 6
+      - run: python scripts/package_agensi.py
+      - uses: actions/upload-artifact@v4
+        if: matrix.python-version == '3.12'
+        with:
+          name: book-cheatsheet-agensi
+          path: dist/book-cheatsheet-agensi.zip
+          if-no-files-found: error
